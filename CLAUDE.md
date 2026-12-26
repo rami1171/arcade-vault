@@ -35,4 +35,7 @@ Next.js 16 App Router (`app/`), React 19, TypeScript strict. `@/*` maps to the r
 - `cacheComponents: true`: data fetching is dynamic by default; cache explicitly with `use cache` / `cacheLife` / `cacheTag`. Uncached or request-time data must sit behind `<Suspense>`. The `runtime` segment config is not supported. Visited routes stay mounted but hidden (React `<Activity>`), so component state survives navigation and effects are cleaned up and re-run. Game loops, timers and input listeners must handle this.
 - `partialPrefetching: true`: links prefetch only each route's static App Shell; use `<Link prefetch={true}>` to fetch more.
 
+# Skills
+Usa siempre /frontend-design para diseñar la interfaz de usuario.
+
 Tailwind CSS 4 runs through the `@tailwindcss/turbopack` loader (a `turbopack.rules` entry), not PostCSS. There is no `tailwind.config.*`: theme tokens live in `@theme` in `app/globals.css`.
