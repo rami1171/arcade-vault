@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GAMES } from "../../_data/games";
@@ -7,8 +8,17 @@ export function generateStaticParams() {
   return GAMES.map((g) => ({ id: g.id }));
 }
 
-export default async function GameDetail({ params }: PageProps<"/juegos/[id]">) {
-  const { id } = await params;
+export default function GameDetailPage({ params }: PageProps<"/juegos/[id]">) {
+  return (
+    <Suspense fallback={<div className="av-detail" />}>
+      {params.then(({ id }) => (
+        <GameDetail id={id} />
+      ))}
+    </Suspense>
+  );
+}
+
+function GameDetail({ id }: { id: string }) {
   const game = GAMES.find((g) => g.id === id);
   if (!game) notFound();
 

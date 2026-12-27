@@ -4,13 +4,14 @@ import Nav from "./_components/nav";
 import { SessionProvider } from "./_components/session";
 import "./globals.css";
 
+// Sin fallback ajustado (basado en Arial): taparía a las fuentes de respaldo de --pixel y --mono.
 const pressStart = Press_Start_2P({
   variable: "--font-press-start",
   weight: "400",
   subsets: ["latin"],
+  adjustFontFallback: false,
 });
 
-// Sin fallback ajustado (basado en Arial): taparía a Courier Prime en la pila --mono.
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
   weight: ["400", "500", "700"],
