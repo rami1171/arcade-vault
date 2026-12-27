@@ -1,24 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type MouseEvent } from "react";
 import { CATS, GAMES, type Game } from "../_data/games";
 
-// TODO: la tarjeta y el botón JUGAR abrirán el detalle cuando exista esa ruta.
 function GameCard({ game }: { game: Game }) {
-  const onMove = (e: MouseEvent<HTMLDivElement>) => {
+  const onMove = (e: MouseEvent<HTMLAnchorElement>) => {
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
     el.style.transform = `translateY(-6px) rotateX(${-py * 6}deg) rotateY(${px * 8}deg)`;
   };
-  const onLeave = (e: MouseEvent<HTMLDivElement>) => {
+  const onLeave = (e: MouseEvent<HTMLAnchorElement>) => {
     e.currentTarget.style.transform = "";
   };
   const btnColor = game.color === "magenta" || game.color === "yellow" ? game.color : "";
 
   return (
-    <div className="card" onMouseMove={onMove} onMouseLeave={onLeave}>
+    <Link href={`/juegos/${game.id}`} className="card" onMouseMove={onMove} onMouseLeave={onLeave}>
       <div className="cover">
         <div className={`cover-bg ${game.cover}`} />
         <div className="label">{game.cat}</div>
@@ -31,12 +31,10 @@ function GameCard({ game }: { game: Game }) {
             <span>MEJOR PUNTUACIÓN</span>
             <b>{game.best.toLocaleString("es-ES")}</b>
           </div>
-          <button type="button" className={`btn ${btnColor}`}>
-            JUGAR
-          </button>
+          <span className={`btn ${btnColor}`}>JUGAR</span>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
 
