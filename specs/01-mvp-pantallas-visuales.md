@@ -1,6 +1,6 @@
 # SPEC 01 — MVP visual: todas las pantallas de Arcade Vault
 
-- **Estado:** Aprobado
+- **Estado:** Implementado
 - **Depende de:** ninguna
 - **Fecha:** 2026-12-27
 - **Objetivo:** Implementar, como copia fiel de `references/templates/`, todas las pantallas de Arcade Vault con datos ficticios y sin ningún juego real.
