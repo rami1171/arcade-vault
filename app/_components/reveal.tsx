@@ -2,9 +2,16 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-// Sección que aparece al entrar en pantalla. Portado de useReveal (home.jsx).
-export default function Reveal({ className, children }: { className: string; children: ReactNode }) {
-  const ref = useRef<HTMLElement>(null);
+// Bloque que aparece al entrar en pantalla. Portado de useReveal (home.jsx).
+type Props = {
+  as?: "section" | "div";
+  className: string;
+  children: ReactNode;
+  "aria-hidden"?: boolean;
+};
+
+export default function Reveal({ as: Tag = "section", className, children, ...rest }: Props) {
+  const ref = useRef<HTMLElement & HTMLDivElement>(null);
 
   useEffect(() => {
     const el = ref.current;
@@ -23,8 +30,8 @@ export default function Reveal({ className, children }: { className: string; chi
   }, []);
 
   return (
-    <section ref={ref} className={`${className} reveal`}>
+    <Tag ref={ref} className={`${className} reveal`} {...rest}>
       {children}
-    </section>
+    </Tag>
   );
 }

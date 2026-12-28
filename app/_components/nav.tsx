@@ -15,6 +15,7 @@ export default function Nav() {
     { href: "/", label: "Inicio", active: pathname === "/" },
     { href: "/biblioteca", label: "Biblioteca", active: inLibrary },
     { href: "/salon", label: "Salón de la Fama", active: pathname === "/salon" },
+    { href: "/acerca-de", label: "Acerca de", active: pathname === "/acerca-de" },
   ];
   const account = { href: "/auth", label: user ? "Cuenta" : "Iniciar Sesión", active: pathname === "/auth" };
   const close = () => setOpen(false);
