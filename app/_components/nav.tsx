@@ -10,9 +10,9 @@ export default function Nav() {
   const pathname = usePathname();
   const { user, logout } = useSession();
 
-  const inLibrary = pathname === "/" || pathname.startsWith("/juegos/");
+  const inLibrary = pathname === "/biblioteca" || pathname.startsWith("/juegos/");
   const links = [
-    { href: "/", label: "Biblioteca", active: inLibrary },
+    { href: "/biblioteca", label: "Biblioteca", active: inLibrary },
     { href: "/salon", label: "Salón de la Fama", active: pathname === "/salon" },
   ];
   const account = { href: "/auth", label: user ? "Cuenta" : "Iniciar Sesión", active: pathname === "/auth" };
