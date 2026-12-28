@@ -12,6 +12,7 @@ export default function Nav() {
 
   const inLibrary = pathname === "/biblioteca" || pathname.startsWith("/juegos/");
   const links = [
+    { href: "/", label: "Inicio", active: pathname === "/" },
     { href: "/biblioteca", label: "Biblioteca", active: inLibrary },
     { href: "/salon", label: "Salón de la Fama", active: pathname === "/salon" },
   ];
