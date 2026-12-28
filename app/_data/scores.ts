@@ -1,4 +1,6 @@
 // Puntuaciones de ejemplo, portadas de references/templates/data.jsx.
+import { GAMES } from "./games";
+
 export type ScoreRow = {
   rank: number;
   name: string;
@@ -31,3 +33,28 @@ export function seededScores(seed: number, count = 12): ScoreRow[] {
   }
   return rows.sort((a, b) => b.score - a.score).map((r, i) => ({ ...r, rank: i + 1 }));
 }
+
+export type ActivityRow = {
+  name: string;
+  game: string; // Game.title
+  score: number;
+  ago: string; // "hace 2 min"
+  color: "magenta" | "yellow" | "green" | "cyan";
+};
+
+// Tiempo y color fijos por posición, como en references/templates/home-about/home.jsx.
+const ACTIVITY_SLOTS: Pick<ActivityRow, "ago" | "color">[] = [
+  { ago: "hace 2 min", color: "magenta" },
+  { ago: "hace 5 min", color: "yellow" },
+  { ago: "hace 8 min", color: "green" },
+  { ago: "hace 12 min", color: "cyan" },
+  { ago: "hace 18 min", color: "cyan" },
+  { ago: "hace 24 min", color: "green" },
+  { ago: "hace 31 min", color: "yellow" },
+];
+
+export const RECENT_ACTIVITY: ActivityRow[] = seededScores(71, ACTIVITY_SLOTS.length).map(
+  ({ name, score }, i) => ({ name, score, game: GAMES[i % GAMES.length].title, ...ACTIVITY_SLOTS[i] }),
+);
+
+export const TOP_TODAY: ScoreRow[] = seededScores(137, 5);
